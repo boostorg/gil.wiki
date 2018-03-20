@@ -5,8 +5,7 @@
    Lubomir Bourdev (lbourdev--AT--adobe.com) and Hailin Jin (hljin--AT--adobe.com) 
 
 **Maintainers:**
-
-      Christian Henning (chhening--AT--gmail.com)
+   Christian Henning (chhening--AT--gmail.com)
 
 **Version:**
 
