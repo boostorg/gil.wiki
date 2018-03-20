@@ -7,7 +7,9 @@
 **Maintainers:**
 
    Christian Henning (chhening--AT--gmail.com)
+
    Stefan Seefeld
+
    Mateusz Loskot
 
 **Version:**
@@ -179,6 +181,379 @@ void y_gradient(const gray8c_view_t& src, const gray8s_view_t& dst) {
 ```
 
 In this example "src_loc[above]" corresponds to a fast pointer indexing operation and the code is efficient.
+
+
+### Creating a Generic Version of GIL Algorithms
+
+Let us make our x_gradient more generic. It should work with any image views, as long as they have the same number of channels. The gradient operation is to be computed for each channel independently. Here is how the new interface looks like:
+
+```
+template <typename SrcView, typename DstView>
+void x_gradient(const SrcView& src, const DstView& dst) {
+    gil_function_requires<ImageViewConcept<SrcView> >();
+    gil_function_requires<MutableImageViewConcept<DstView> >();
+    gil_function_requires<ColorSpacesCompatibleConcept<
+                                typename color_space_type<SrcView>::type, 
+                                typename color_space_type<DstView>::type> >();
+    
+    ... // compute the gradient
+}
+```
+
+The new algorithm now takes the types of the input and output image views as template parameters. That allows using both built-in GIL image views, as well as any user-defined image view classes. The first three lines are optional; they use boost::concept_check to ensure that the two arguments are valid GIL image views, that the second one is mutable and that their color spaces are compatible (i.e. have the same set of channels).
+
+GIL does not require using its own built-in constructs. You are free to use your own channels, color spaces, iterators, locators, views and images. However, to work with the rest of GIL they have to satisfy a set of requirements; in other words, they have to model the corresponding GIL concept. GIL's concepts are defined in the user guide.
+
+One of the biggest drawbacks of using templates and generic programming in C++ is that compile errors can be very difficult to comprehend. This is a side-effect of the lack of early type checking - a generic argument may not satisfy the requirements of a function, but the incompatibility may be triggered deep into a nested call, in code unfamiliar and hardly related to the problem. GIL uses boost::concept_check to mitigate this problem. The above three lines of code check whether the template parameters are valid models of their corresponding concepts. If a model is incorrect, the compile error will be inside gil_function_requires, which is much closer to the problem and easier to track. Furthermore, such checks get compiled out and have zero performance overhead. The disadvantage of using concept checks is the sometimes severe impact they have on compile time. This is why GIL performs concept checks only in debug mode, and only if `BOOST_GIL_USE_CONCEPT_CHECK` is defined (off by default).
+
+The body of the generic function is very similar to that of the concrete one. The biggest difference is that we need to loop over the channels of the pixel and compute the gradient for each channel:
+
+```
+template <typename SrcView, typename DstView>
+void x_gradient(const SrcView& src, const DstView& dst) {
+    for (int y=0; y<src.height(); ++y) {
+        typename SrcView::x_iterator src_it = src.row_begin(y);
+        typename DstView::x_iterator dst_it = dst.row_begin(y);
+
+        for (int x=1; x<src.width()-1; ++x)
+            for (int c=0; c<num_channels<SrcView>::value; ++c)
+                dst_it[x][c] = (src_it[x-1][c]- src_it[x+1][c])/2;
+    }
+}
+```
+
+Having an explicit loop for each channel could be a performance problem. GIL allows us to abstract out such per-channel operations:
+
+```
+template <typename Out>
+struct halfdiff_cast_channels {
+    template <typename T> Out operator()(const T& in1, const T& in2) const {
+        return Out((in1-in2)/2);
+    }
+};
+
+template <typename SrcView, typename DstView>
+void x_gradient(const SrcView& src, const DstView& dst) {
+    typedef typename channel_type<DstView>::type dst_channel_t;
+
+    for (int y=0; y<src.height(); ++y) {
+        typename SrcView::x_iterator src_it = src.row_begin(y);
+        typename DstView::x_iterator dst_it = dst.row_begin(y);
+
+        for (int x=1; x<src.width()-1; ++x)
+            static_transform(src_it[x-1], src_it[x+1], dst_it[x], 
+                               halfdiff_cast_channels<dst_channel_t>());
+    }
+}
+```
+
+`static_transform` is an example of a channel-level GIL algorithm. Other such algorithms are static_generate, static_fill and static_for_each. They are the channel-level equivalents of STL's generate, transform, fill and for_each respectively. GIL channel algorithms use static recursion to unroll the loops; they never loop over the channels explicitly. Note that sometimes modern compilers (at least Visual Studio 8) already unroll channel-level loops, such as the one above. However, another advantage of using GIL's channel-level algorithms is that they pair the channels semantically, not based on their order in memory. For example, the above example will properly match an RGB source with a BGR destination.
+
+Here is how we can use our generic version with images of different types:
+
+```
+// Calling with 16-bit grayscale data
+void XGradientGray16_Gray32(const unsigned short* src_pixels, ptrdiff_t src_row_bytes, int w, int h,
+                                  signed int* dst_pixels, ptrdiff_t dst_row_bytes) {
+    gray16c_view_t src=interleaved_view(w,h,(const gray16_pixel_t*)src_pixels,src_row_bytes);
+    gray32s_view_t dst=interleaved_view(w,h,(     gray32s_pixel_t*)dst_pixels,dst_row_bytes);
+    x_gradient(src,dst);
+}
+
+// Calling with 8-bit RGB data into 16-bit BGR
+void XGradientRGB8_BGR16(const unsigned char* src_pixels, ptrdiff_t src_row_bytes, int w, int h,
+                                 signed short* dst_pixels, ptrdiff_t dst_row_bytes) {
+    rgb8c_view_t  src = interleaved_view(w,h,(const rgb8_pixel_t*)src_pixels,src_row_bytes);
+    rgb16s_view_t dst = interleaved_view(w,h,(    rgb16s_pixel_t*)dst_pixels,dst_row_bytes);
+    x_gradient(src,dst);
+}
+
+// Either or both the source and the destination could be planar - the gradient code does not change
+void XGradientPlanarRGB8_RGB32(
+           const unsigned short* src_r, const unsigned short* src_g, const unsigned short* src_b, 
+           ptrdiff_t src_row_bytes, int w, int h,
+           signed int* dst_pixels, ptrdiff_t dst_row_bytes) {
+    rgb16c_planar_view_t src=planar_rgb_view (w,h, src_r,src_g,src_b,         src_row_bytes);
+    rgb32s_view_t        dst=interleaved_view(w,h,(rgb32s_pixel_t*)dst_pixels,dst_row_bytes);
+    x_gradient(src,dst);
+}
+```
+
+As these examples illustrate, both the source and the destination can be interleaved or planar, of any channel depth (assuming the destination channel is assignable to the source), and of any compatible color spaces.
+
+GIL 2.1 can also natively represent images whose channels are not byte-aligned, such as 6-bit RGB222 image or a 1-bit Gray1 image. GIL algorithms apply to these images natively. See the design guide or sample files for more on using such images.
+
+
+### Image View Transformations
+
+One way to compute the y-gradient is to rotate the image by 90 degrees, compute the x-gradient and rotate the result back. Here is how to do this in GIL:
+
+```
+template <typename SrcView, typename DstView>
+void y_gradient(const SrcView& src, const DstView& dst) {
+    x_gradient(rotated90ccw_view(src), rotated90ccw_view(dst));
+}
+```
+`rotated90ccw_view` takes an image view and returns an image view representing 90-degrees counter-clockwise rotation of its input. It is an example of a GIL view transformation function. GIL provides a variety of transformation functions that can perform any axis-aligned rotation, transpose the view, flip it vertically or horizontally, extract a rectangular subimage, perform color conversion, subsample view, etc. The view transformation functions are fast and shallow - they don't copy the pixels, they just change the "coordinate system" of accessing the pixels. rotated90cw_view, for example, returns a view whose horizontal iterators are the vertical iterators of the original view. The above code to compute y_gradient is slow because of the memory access pattern; using rotated90cw_view does not make it any slower.
+
+Another example: suppose we want to compute the gradient of the N-th channel of a color image. Here is how to do that:
+
+```
+template <typename SrcView, typename DstView>
+void nth_channel_x_gradient(const SrcView& src, int n, const DstView& dst) {
+    x_gradient(nth_channel_view(src, n), dst);
+}
+```
+
+`nth_channel_view` is a view transformation function that takes any view and returns a single-channel (grayscale) view of its N-th channel. For interleaved RGB view, for example, the returned view is a step view - a view whose horizontal iterator skips over two channels when incremented. If applied on a planar RGB view, the returned type is a simple grayscale view whose horizontal iterator is a C pointer. Image view transformation functions can be piped together. For example, to compute the y gradient of the second channel of the even pixels in the view, use:
+
+```
+y_gradient(subsampled_view(nth_channel_view(src, 1), 2,2), dst);
+```
+
+GIL can sometimes simplify piped views. For example, two nested subsampled views (views that skip over pixels in X and in Y) can be represented as a single subsampled view whose step is the product of the steps of the two views.
+
+
+### 1D pixel iterators
+
+Let's go back to x_gradient one more time. Many image view algorithms apply the same operation for each pixel and GIL provides an abstraction to handle them. However, our algorithm has an unusual access pattern, as it skips the first and the last column. It would be nice and instructional to see how we can rewrite it in canonical form. The way to do that in GIL is to write a version that works for every pixel, but apply it only on the subimage that excludes the first and last column:
+
+```
+void x_gradient_unguarded(const gray8c_view_t& src, const gray8s_view_t& dst) {
+    for (int y=0; y<src.height(); ++y) {
+        gray8c_view_t::x_iterator src_it = src.row_begin(y);
+        gray8s_view_t::x_iterator dst_it = dst.row_begin(y);
+
+        for (int x=0; x<src.width(); ++x)
+            dst_it[x] = (src_it[x-1] - src_it[x+1]) / 2;
+    }
+}
+
+void x_gradient(const gray8c_view_t& src, const gray8s_view_t& dst) {
+    assert(src.width()>=2);
+    x_gradient_unguarded(subimage_view(src, 1, 0, src.width()-2, src.height()),
+                         subimage_view(dst, 1, 0, src.width()-2, src.height()));
+}
+```
+
+`subimage_view` is another example of a GIL view transformation function. It takes a source view and a rectangular region (in this case, defined as x_min,y_min,width,height) and returns a view operating on that region of the source view. The above implementation has no measurable performance degradation from the version that operates on the original views.
+
+Now that x_gradient_unguarded operates on every pixel, we can rewrite it more compactly:
+
+```
+void x_gradient_unguarded(const gray8c_view_t& src, const gray8s_view_t& dst) {
+    gray8c_view_t::iterator src_it = src.begin();
+    for (gray8s_view_t::iterator dst_it = dst.begin(); dst_it!=dst.end(); ++dst_it, ++src_it)
+        *dst_it = (src_it.x()[-1] - src_it.x()[1]) / 2;
+}
+```
+
+GIL image views provide begin() and end() methods that return one dimensional pixel iterators which iterate over each pixel in the view, left to right and top to bottom. They do a proper "carriage return" - they skip any unused bytes at the end of a row. As such, they are slightly suboptimal, because they need to keep track of their current position with respect to the end of the row. Their increment operator performs one extra check (are we at the end of the row?), a check that is avoided if two nested loops are used instead. These iterators have a method x() which returns the more lightweight horizontal iterator that we used previously. Horizontal iterators have no notion of the end of rows. In this case, the horizontal iterators are raw C pointers. In our example, we must use the horizontal iterators to access the two neighbors properly, since they could reside outside the image view.
+
+### STL Equivalent Algorithms
+
+GIL provides STL equivalents of many algorithms. For example, std::transform is an STL algorithm that sets each element in a destination range the result of a generic function taking the corresponding element of the source range. In our example, we want to assign to each destination pixel the value of the half-difference of the horizontal neighbors of the corresponding source pixel. If we abstract that operation in a function object, we can use GIL's transform_pixel_positions to do that:
+
+```
+struct half_x_difference {
+    int operator()(const gray8c_loc_t& src_loc) const {
+        return (src_loc.x()[-1] - src_loc.x()[1]) / 2;
+    }
+};
+
+void x_gradient_unguarded(const gray8c_view_t& src, const gray8s_view_t& dst) {
+    transform_pixel_positions(src, dst, half_x_difference());
+}
+```
+
+GIL provides the algorithms for_each_pixel and transform_pixels which are image view equivalents of STL's std::for_each and std::transform. It also provides for_each_pixel_position and transform_pixel_positions, which instead of references to pixels, pass to the generic function pixel locators. This allows for more powerful functions that can use the pixel neighbors through the passed locators. GIL algorithms iterate through the pixels using the more efficient two nested loops (as opposed to the single loop using 1-D iterators)
+
+### Color Conversion
+
+Instead of computing the gradient of each color plane of an image, we often want to compute the gradient of the luminosity. In other words, we want to convert the color image to 
+grayscale and compute the gradient of the result. Here how to compute the luminosity gradient of a 32-bit float RGB image:
+
+```
+void x_gradient_rgb_luminosity(const rgb32fc_view_t& src, const gray8s_view_t& dst) {
+    x_gradient(color_converted_view<gray8_pixel_t>(src), dst);
+}
+```
+
+`color_converted_view` is a GIL view transformation function that takes any image view and returns a view in a target color space and channel depth (specified as template parameters). In our example, it constructs an 8-bit integer grayscale view over 32-bit float RGB pixels. Like all other view transformation functions, color_converted_view is very fast and shallow. It doesn't copy the data or perform any color conversion. Instead it returns a view that performs color conversion every time its pixels are accessed.
+
+In the generic version of this algorithm we might like to convert the color space to grayscale, but keep the channel depth the same. We do that by constructing the type of a GIL grayscale pixel with the same channel as the source, and color convert to that pixel type:
+
+```
+template <typename SrcView, typename DstView>
+void x_luminosity_gradient(const SrcView& src, const DstView& dst) {
+    typedef pixel<typename channel_type<SrcView>::type, gray_layout_t> gray_pixel_t;
+    x_gradient(color_converted_view<gray_pixel_t>(src), dst);
+}
+```
+
+When the destination color space and channel type happens to be the same as the source one, color conversion is unnecessary. GIL detects this case and avoids calling the color conversion code at all - i.e. `color_converted_view` returns back the source view unchanged.
+
+### Image
+
+The above example has a performance problem - x_gradient dereferences most source pixels twice, which will cause the above code to perform color conversion twice. Sometimes it may be more efficient to copy the color converted image into a temporary buffer and use it to compute the gradient - that way color conversion is invoked once per pixel. Using our non-generic version we can do it like this:
+
+```
+void x_luminosity_gradient(const rgb32fc_view_t& src, const gray8s_view_t& dst) {
+    gray8_image_t ccv_image(src.dimensions());
+    copy_pixels(color_converted_view<gray8_pixel_t>(src), view(ccv_image));
+
+    x_gradient(const_view(ccv_image), dst);
+}
+```
+
+First we construct an 8-bit grayscale image with the same dimensions as our source. Then we copy a color-converted view of the source into the temporary image. Finally we use a read-only view of the temporary image in our x_gradient algorithm. As the example shows, GIL provides global functions view and const_view that take an image and return a mutable or an immutable view of its pixels.
+
+Creating a generic version of the above is a bit trickier:
+
+```
+template <typename SrcView, typename DstView>
+void x_luminosity_gradient(const SrcView& src, const DstView& dst) {
+    typedef typename channel_type<DstView>::type d_channel_t;
+    typedef typename channel_convert_to_unsigned<d_channel_t>::type channel_t;
+    typedef pixel<channel_t, gray_layout_t>  gray_pixel_t;
+    typedef image<gray_pixel_t, false>       gray_image_t;
+
+    gray_image_t ccv_image(src.dimensions());
+    copy_pixels(color_converted_view<gray_pixel_t>(src), view(ccv_image));
+    x_gradient(const_view(ccv_image), dst);
+}
+```
+
+First we use the channel_type metafunction to get the channel type of the destination view. A metafunction is a function operating on types. In GIL metafunctions are structs which take their parameters as template parameters and return their result in a nested typedef called type. In this case, channel_type is a unary metafunction which in this example is called with the type of an image view and returns the type of the channel associated with that image view.
+
+GIL constructs that have an associated pixel type, such as pixels, pixel iterators, locators, views and images, all model PixelBasedConcept, which means that they provide a set of metafunctions to query the pixel properties, such as channel_type, color_space_type, channel_mapping_type, and num_channels.
+
+After we get the channel type of the destination view, we use another metafunction to remove its sign (if it is a signed integral type) and then use it to generate the type of a grayscale pixel. From the pixel type we create the image type. GIL's image class is templated over the pixel type and a boolean indicating whether the image should be planar or interleaved. Single-channel (grayscale) images in GIL must always be interleaved. There are multiple ways of constructing types in GIL. Instead of instantiating the classes directly we could have used type factory metafunctions. The following code is equivalent:
+
+```
+template <typename SrcView, typename DstView>
+void x_luminosity_gradient(const SrcView& src, const DstView& dst) {
+    typedef typename channel_type<DstView>::type d_channel_t;
+    typedef typename channel_convert_to_unsigned<d_channel_t>::type channel_t;
+    typedef typename image_type<channel_t, gray_layout_t>::type gray_image_t;
+    typedef typename gray_image_t::value_type gray_pixel_t;
+
+    gray_image_t ccv_image(src.dimensions());
+    copy_and_convert_pixels(src, view(ccv_image));
+    x_gradient(const_view(ccv_image), dst);
+}
+```
+
+GIL provides a set of metafunctions that generate GIL types - image_type is one such meta-function that constructs the type of an image from a given channel type, color layout, and planar/interleaved option (the default is interleaved). There are also similar meta-functions to construct the types of pixel references, iterators, locators and image views. GIL also has metafunctions derived_pixel_reference_type, derived_iterator_type, derived_view_type and derived_image_type that construct the type of a GIL construct from a given source one by changing one or more properties of the type and keeping the rest.
+
+From the image type we can use the nested typedef value_type to obtain the type of a pixel. GIL images, image views and locators have nested typedefs value_type and reference to obtain the type of the pixel and a reference to the pixel. If you have a pixel iterator, you can get these types from its iterator_traits. Note also the algorithm `copy_and_convert_pixels`, which is an abbreviated version of copy_pixels with a color converted source view.
+
+
+### Virtual Image Views
+
+So far we have been dealing with images that have pixels stored in memory. GIL allows you to create an image view of an arbitrary image, including a synthetic function. To demonstrate this, let us create a view of the Mandelbrot set. First, we need to create a function object that computes the value of the Mandelbrot set at a given location (x,y) in the image:
+
+```
+// models PixelDereferenceAdaptorConcept
+struct mandelbrot_fn {
+    typedef point2<ptrdiff_t>   point_t;
+
+    typedef mandelbrot_fn       const_t;
+    typedef gray8_pixel_t       value_type;
+    typedef value_type          reference;
+    typedef value_type          const_reference;
+    typedef point_t             argument_type;
+    typedef reference           result_type;
+    BOOST_STATIC_CONSTANT(bool, is_mutable=false);
+
+    mandelbrot_fn() {}
+    mandelbrot_fn(const point_t& sz) : _img_size(sz) {}
+
+    result_type operator()(const point_t& p) const {
+        // normalize the coords to (-2..1, -1.5..1.5)
+        double t=get_num_iter(point2<double>(p.x/(double)_img_size.x*3-2, p.y/(double)_img_size.y*3-1.5f));
+        return value_type((bits8)(pow(t,0.2)*255));   // raise to power suitable for viewing
+    }
+private:
+    point_t _img_size;
+
+    double get_num_iter(const point2<double>& p) const {
+        point2<double> Z(0,0);
+        for (int i=0; i<100; ++i) {     // 100 iterations
+            Z = point2<double>(Z.x*Z.x - Z.y*Z.y + p.x, 2*Z.x*Z.y + p.y);
+            if (Z.x*Z.x + Z.y*Z.y > 4)
+                return i/(double)100;
+        }
+        return 0;
+    }
+};
+```
+
+We can now use GIL's virtual_2d_locator with this function object to construct a Mandelbrot view of size 200x200 pixels:
+
+```
+typedef mandelbrot_fn::point_t point_t;
+typedef virtual_2d_locator<mandelbrot_fn,false> locator_t;
+typedef image_view<locator_t> my_virt_view_t;
+
+point_t dims(200,200);
+
+// Construct a Mandelbrot view with a locator, taking top-left corner (0,0) and step (1,1)
+my_virt_view_t mandel(dims, locator_t(point_t(0,0), point_t(1,1), mandelbrot_fn(dims)));
+```
+
+We can treat the synthetic view just like a real one. For example, let's invoke our x_gradient algorithm to compute the gradient of the 90-degree rotated view of the Mandelbrot set and save the original and the result:
+
+```
+gray8s_image_t img(dims);
+x_gradient(rotated90cw_view(mandel), view(img));
+
+// Save the Mandelbrot set and its 90-degree rotated gradient (jpeg cannot save signed char; must convert to unsigned char)
+jpeg_write_view("mandel.jpg",mandel);
+jpeg_write_view("mandel_grad.jpg",color_converted_view<gray8_pixel_t>(const_view(img)));
+```
+
+Here is what the two files look like:
+
+![alt text](mandel.png "Caption")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
