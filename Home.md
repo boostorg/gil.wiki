@@ -1,1 +1,1 @@
-Welcome to the gil wiki!
+Welcome to the Boost.GIL wiki!
