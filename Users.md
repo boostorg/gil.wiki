@@ -4,4 +4,4 @@ Feel free to add a new item to the list below with name of the **software** proj
 
 ## Who uses SOCI?
 
-[TuttleOFX](http://www.tuttleofx.org) - an open source image processing framework based on OpenFX plugin standard.
+[TuttleOFX](http://www.tuttleofx.org) - an open source image processing framework based on OpenFX plugin standard. A fantastic source of Boost.GIL examples, by the way.
