@@ -6,7 +6,7 @@
 
 **Maintainers:**
 
-   Christian Henning (chhening--AT--gmail.com)
+      Christian Henning (chhening--AT--gmail.com)
 
 **Version:**
 
