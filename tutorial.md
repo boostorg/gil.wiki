@@ -515,7 +515,7 @@ jpeg_write_view("mandel_grad.jpg",color_converted_view<gray8_pixel_t>(const_view
 
 Here is what the two files look like:
 
-![Mandel](mandel.png)
+![Mandel](mandel.jpg)
 
 
 
