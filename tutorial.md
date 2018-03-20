@@ -48,3 +48,5 @@ void x_gradient(const gray8c_view_t& src, const gray8s_view_t& dst) {
     ...    // compute the gradient
 }
 ```
+
+`gray8c_view_t` is the type of the source image view - an 8-bit grayscale view, whose pixels are read-only (denoted by the "c"). The output is a grayscale view with a 8-bit signed (denoted by the "s") integer channel type. See Appendix 1 for the complete convension GIL uses to name concrete types.
