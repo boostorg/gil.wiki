@@ -1,4 +1,4 @@
-Gil strength is its expressioveness by using concepts and plenty of meta-programming. This makes gil hard to learn and worse hard to extend without creating a mess.
+Gil strength is its expressiveness by using concepts and plenty of meta-programming. This makes gil hard to learn and worse hard to extend without creating a mess.
 
 This wiki will show some of the power of gil.
 
