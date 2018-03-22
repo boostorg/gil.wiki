@@ -37,6 +37,20 @@ http://developers.slashdot.org/story/14/01/04/2115249/cairo-2d-graphics-may-beco
 - view_t is defined with view_type_from_pixel
 - if planar == true then special allocate_( ... )
 
+## IO
+
+### Add support for low level image libs
+
+- http://lodev.org/lodepng/
+- https://github.com/nothings/stb
+- https://github.com/supotmaild/Tiny_Jpeg
+
+### Raw format
+
+Understanding What is stored in a Canon RAW .CR2 file, How and Why
+- https://github.com/lclevy/canon_cr3
+- http://lclevy.free.fr/cr2/
+
 
 ## Color Management Extension
 

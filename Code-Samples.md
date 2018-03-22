@@ -11,6 +11,8 @@ using namespace std;
 using namespace boost::gil;
 ```
 
+## Simple
+
 How to get the color space type from an image/view?
 ```
 typedef rgb8_image_t image_t;
@@ -38,7 +40,72 @@ auto v = nth_channel_view( view(img), 1 );
 auto c = color_converted_view<gray8_pixel_t>( v );
 ```
 
+## Heterogeneous Pixel
 
+Such a pixel has a bunch of channel which might be a different data type. For instance, for a color space like rgb we want red to `uint8` but need more space for green and blue, maybe `uint32_t`? 
+
+bit aligned image
+```
+#include <boost\gil\extension\toolbox\gil_extensions.hpp>
+
+typedef bit_aligned_image4_type<4, 2, 2, 4, bgra_layout_t>::type image_t;
+typedef image_t::view_t view_t;
+
+image_t img( 640, 480 );
+auto x_it = view(img).row_begin(0);
+auto data = (uint8_t*) &at_c<0>(*it);
+```
+
+
+An example
+```
+struct double_0 { static double apply() { return 0.0; } }; 
+struct double_1 { static double apply() { return 1.0; } }; 
+struct double_100 { static double apply() { return 100.0; } }; 
+struct double_255 { static double apply() { return 255.0; } };
+
+typedef scoped_channel_value<double, double_0, double_1> channel_0_1_t; 
+typedef scoped_channel_value<double, double_0, double_255> channel_0_255_t; 
+typedef scoped_channel_value<double, double_0, double_100> channel_0_100_t; 
+
+//color space 
+typedef mpl::vector3< channel_0_1_t, channel_0_255_t, channel_0_100_t> my_cs_t; 
+
+//layout 
+typedef layout<my_cs_t> my_layout_t; 
+
+//pixel 
+typedef pixel< double, my_layout_t > my_pixel_t; my_pixel_t op;
+```
+
+## Raw Memory
+You got memory and need to run through an orderly fashion? gil got you covered!
+
+
+Create a bit_aligned iterator from raw memory
+```
+std::vector<uint8_t> buf( 100 );
+typedef bit_aligned_image1_type<1, gray_layout_t>::type::view_t view1_t;
+typedef color_converted_view_type< view1_t, view1_t::reference >::type cc_view_t;
+typedef cc_view_t::x_iterator cc_it_t;
+
+auto cc_it = cc_it_t( view1_t::x_iterator(buf.date()) );
+
+```
+
+## Color Conversion
+Can be tricky
+```
+// bits32f is a scoped value channel
+typedef pixel<bits32f, gray_layout_t> pixel_t;
+gray8_pixel_t src(23);
+pixel_t dst(0);
+
+// 23 / 255 <-- uint8 max value
+color_convert(src, dst);
+
+// dst[0] is ~0.09..
+```
 
 
 
