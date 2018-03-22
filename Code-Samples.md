@@ -108,7 +108,7 @@ static_assert(mpl::accumulate< CBSV, mpl::int_<0>, mpl::plus<mpl::_1, mpl::_2> >
 
 
 ## Raw Memory
-You got memory and need to run through an orderly fashion? gil got you covered!
+You got memory and need to run through in an orderly fashion? gil got you covered!
 
 
 Create a bit_aligned iterator from raw memory
