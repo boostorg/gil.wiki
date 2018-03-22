@@ -26,6 +26,21 @@ auto get_red(pixel_t p)
 ```
 Each pixel type is defined with a bunch of channel types. [Look here for the correct way of defining a new pixel type](https://github.com/boostorg/gil/tree/develop/include/boost/gil/extension/toolbox/color_spaces).
 
+Damn it, my image is interleaved but I only want the red values!
+```
+argb8_image_t img( 640, 480 );
+fill_pixels(view(img), argb8_pixel_t(0, 255, 0, 0 ));
+    
+// get a view to the first channel
+auto v = nth_channel_view( view(img), 1 );
+
+// convert the first channel view to gray8
+auto c = color_converted_view<gray8_pixel_t>( v );
+```
+
+
+
+
 
 Generic way for hashing pixels. We are using `static_for_each()` to loop through all channels of a pixel.
 ```
