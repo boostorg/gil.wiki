@@ -45,6 +45,9 @@ http://developers.slashdot.org/story/14/01/04/2115249/cairo-2d-graphics-may-beco
 - https://github.com/nothings/stb
 - https://github.com/supotmaild/Tiny_Jpeg
 
+Designing a JPEG Decoder & Source Code
+- https://www.impulseadventure.com/photo/jpeg-decoder.html
+
 ### Raw format
 
 Understanding What is stored in a Canon RAW .CR2 file, How and Why

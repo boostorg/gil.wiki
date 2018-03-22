@@ -56,8 +56,27 @@ auto x_it = view(img).row_begin(0);
 auto data = (uint8_t*) &at_c<0>(*it);
 ```
 
+Create your own bit aligned image 
+```
+typedef bit_aligned_pixel_reference< uint64_t // needs to be at least 40bits hence uint64_t
+                                    , mpl::vector4_c<uint16_t, 10, 10, 10, 10>
+                                    , rgba_layout_t
+                                    , true
+                                    >  rgba10_ref_t;
 
-Create a pixel type from a bunch of channels with each different ranges.
+// A mutable iterator over RGBA10 pixels
+typedef bit_aligned_pixel_iterator< rgba10_ref_t > rgba10_ptr_t;
+
+typedef std::iterator_traits< rgba10_ptr_t >::value_type rgba10_pixel_t;
+
+rgba10_pixel_t src_10( 20, 30, 40, 50 );
+assert( get_color( src_10, red_t()   ) == 20 );
+assert( get_color( src_10, green_t() ) == 30 );
+assert( get_color( src_10, blue_t()  ) == 40 );
+assert( get_color( src_10, alpha_t() ) == 50 );
+```
+
+Create a pixel type from a bunch of channels with each different ranges (aka different type).
 ```
 struct double_0 { static double apply() { return 0.0; } }; 
 struct double_1 { static double apply() { return 1.0; } }; 
@@ -78,6 +97,16 @@ typedef layout<my_cs_t> my_layout_t;
 typedef pixel< double, my_layout_t > my_pixel_t; my_pixel_t op;
 ```
 
+Be sure to define the correct integral data type when defining a bit aligned image. It must be able to contain all channels
+```
+typedef mpl::vector5_c<unsigned, 16, 16, 16, 8, 8> CBSV;
+int sum = mpl::accumulate< CBSV, mpl::int_<0>, mpl::plus<mpl::_1, mpl::_2> >::type::value;
+
+static_assert(mpl::accumulate< CBSV, mpl::int_<0>, mpl::plus<mpl::_1, mpl::_2> >::type::value < sizeof(uint64_t));
+```
+
+
+
 ## Raw Memory
 You got memory and need to run through an orderly fashion? gil got you covered!
 
@@ -90,8 +119,35 @@ typedef color_converted_view_type< view1_t, view1_t::reference >::type cc_view_t
 typedef cc_view_t::x_iterator cc_it_t;
 
 auto cc_it = cc_it_t( view1_t::x_iterator(buf.date()) );
+```
+
 
 ```
+int Width = 640;
+int Height = 480;
+
+// create a rgb float buffer
+float* src_buffer = new float[ 3 * Width * Height ];
+
+// create a gil view of the src buffer
+rgb32f_view_t v = interleaved_view(
+    Width
+    , Height
+    , (rgb32f_pixel_t*) src_buffer
+    , 3 * 4 * Width // row length in bytes
+    );
+    
+// set pixel values
+fill_pixels(v, rgb32f_pixel_t( 1.f ));
+
+// let's create a rgb8 view
+typedef color_converted_view_type<rgb32f_view_t, rgb8_pixel_t>::type ccv_t;
+ccv_t dst = color_converted_view<rgb8_pixel_t>(v);
+
+// all channels should be 255 which is gil's default behavior
+rgb8_pixel_t p = *dst.xy_at(0,0);
+```
+
 
 ## Color Conversion
 Can be tricky
