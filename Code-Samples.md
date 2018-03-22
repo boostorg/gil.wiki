@@ -118,7 +118,7 @@ typedef bit_aligned_image1_type<1, gray_layout_t>::type::view_t view1_t;
 typedef color_converted_view_type< view1_t, view1_t::reference >::type cc_view_t;
 typedef cc_view_t::x_iterator cc_it_t;
 
-auto cc_it = cc_it_t( view1_t::x_iterator(buf.date()) );
+auto cc_it = cc_it_t( view1_t::x_iterator(buf.data()) );
 ```
 
 
