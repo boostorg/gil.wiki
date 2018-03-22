@@ -42,9 +42,9 @@ auto c = color_converted_view<gray8_pixel_t>( v );
 
 ## Heterogeneous Pixel
 
-Such a pixel has a bunch of channel which might be a different data type. For instance, for a color space like rgb we want red to `uint8` but need more space for green and blue, maybe `uint32_t`? 
+Such a pixel has a bunch of channels which might be a different data type. For instance, for a color space like rgb we want red to be `uint8` but need more space for green and blue, maybe `uint32_t`? 
 
-bit aligned image
+bit aligned image example
 ```
 #include <boost\gil\extension\toolbox\gil_extensions.hpp>
 
@@ -57,7 +57,7 @@ auto data = (uint8_t*) &at_c<0>(*it);
 ```
 
 
-An example
+Create a pixel type from a bunch of channels with each different ranges.
 ```
 struct double_0 { static double apply() { return 0.0; } }; 
 struct double_1 { static double apply() { return 1.0; } }; 
