@@ -11,6 +11,6 @@ Welcome to the Boost.GIL wiki!
 * [[Code Samples]]
 * [[Support]] - Where to ask for help?
 
-## For Developers
+## For Contributors
 
 * [[Boost.GIL 3 Ideas]]
