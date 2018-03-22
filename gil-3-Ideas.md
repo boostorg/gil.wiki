@@ -3,8 +3,7 @@
 
 * Restructure folders. See toolbox 
 
-
-# Old bag
+## Old bag
 
 These ideas are old and might be obsolete.
 
@@ -32,3 +31,41 @@ reference implementation: https://github.com/mikebmcl/N3888_RefImpl
 pixman
 
 http://developers.slashdot.org/story/14/01/04/2115249/cairo-2d-graphics-may-become-part-of-iso-c
+
+### subsampled image type
+- image class has a boolean template parameter defining wheather or not an image is planar.
+- view_t is defined with view_type_from_pixel
+- if planar == true then special allocate_( ... )
+
+
+## Color Management Extension
+
+Lea Verou writes:
+To accurately convert values from RGB to CMYK and vice versa, the way Photoshop does, you need to use an ICC color profile. All the simple algorithmic solutions you'll find in the interwebs (like the one posted above) are inacurrate and produce colors that are outside the CMYK color gamut (for example they convert CMYK(100, 0, 0, 0) to rgb(0, 255, 255) which is obviously wrong since rgb(0, 255, 255) can't be reproduced with CMYK). Look into the java.awt.color.ICC_ColorSpace and java.awt.color.ICC_Profile classes for converting colors using ICC color profiles. As for the color profile files themselves, Adobe distributes them for free.
+(http://stackoverflow.com/questions/4858131/rgb-to-cmyk-and-back-algorithm)
+
+book
+http://www.amazon.com/Color-Management-Understanding-Profiles-Technology/dp/0470058250/ref=sr_1_1?ie=UTF8&qid=1360260936&tag=fithfi-20
+
+web resources:
+http://www.color.org/faqs.xalter
+http://en.wikipedia.org/wiki/ICC_profile
+
+implementations
+https://docs.oracle.com/javase/7/docs/api/java/awt/color/ICC_ColorSpace.html
+
+
+## Better YUV
+
+http://en.wikipedia.org/wiki/Common_Intermediate_Format
+
+Some Links:
+
+- http://www.sunrayimage.com/examples.html
+- http://trace.eas.asu.edu/yuv/
+- http://fourcc.org/yuv.php
+- http://softpixel.com/~cwright/programming/colorspace/yuv/
+
+
+
+
