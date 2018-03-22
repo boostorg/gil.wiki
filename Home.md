@@ -2,7 +2,7 @@ Welcome to the Boost.GIL wiki!
 
 ## General
 
-* [[LibraryUsers]] - Who's using Boost.GIL?
+* [[Who-Uses-GIL]] - Who's using Boost.GIL?
 * [[FAQ]]
 
 ## For Users
