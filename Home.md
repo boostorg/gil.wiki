@@ -2,14 +2,15 @@ Welcome to the Boost.GIL wiki!
 
 ## General
 
-* [[Users]] - Who's using Boost.GIL?
-* [[Support]] - Where to ask for help?
+* [[LibraryUsers]] - Who's using Boost.GIL?
+* [[FAQ]]
 
-## Use
+## For Users
 
 * [[Tutorial]]
 * [[Code-Samples]]
+* [[Support]] - Where to ask for help?
 
-## Development
+## For Developers
 
 * [[Boost.GIL 3 Ideas]]
