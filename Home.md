@@ -13,4 +13,6 @@ Welcome to the Boost.GIL wiki!
 
 ## For Contributors
 
+* [[Contribution Tutorial]
+* [[Guidelines]]
 * [[Boost.GIL 3 Ideas]]
