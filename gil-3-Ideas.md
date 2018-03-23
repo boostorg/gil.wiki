@@ -54,6 +54,13 @@ Understanding What is stored in a Canon RAW .CR2 file, How and Why
 - https://github.com/lclevy/canon_cr3
 - http://lclevy.free.fr/cr2/
 
+### OS support
+
+Window's Device Independent Bitmap
+https://msdn.microsoft.com/en-us/library/windows/desktop/dd183562(v=vs.85).aspx
+
+
+
 
 ## Color Management Extension
 

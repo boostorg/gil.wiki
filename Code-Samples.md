@@ -40,6 +40,122 @@ auto v = nth_channel_view( view(img), 1 );
 auto c = color_converted_view<gray8_pixel_t>( v );
 ```
 
+## Raw Memory
+You got memory and need to run through in an orderly fashion? gil got you covered!
+
+
+Create a bit_aligned iterator from raw memory
+```
+std::vector<uint8_t> buf( 100 );
+typedef bit_aligned_image1_type<1, gray_layout_t>::type::view_t view1_t;
+typedef color_converted_view_type< view1_t, view1_t::reference >::type cc_view_t;
+typedef cc_view_t::x_iterator cc_it_t;
+
+auto cc_it = cc_it_t( view1_t::x_iterator(buf.data()) );
+```
+
+
+```
+int Width = 640;
+int Height = 480;
+
+// create a rgb float buffer
+float* src_buffer = new float[ 3 * Width * Height ];
+
+// create a gil view of the src buffer
+rgb32f_view_t v = interleaved_view(
+    Width
+    , Height
+    , (rgb32f_pixel_t*) src_buffer
+    , 3 * 4 * Width // row length in bytes
+    );
+    
+// set pixel values
+fill_pixels(v, rgb32f_pixel_t( 1.f ));
+
+// let's create a rgb8 view
+typedef color_converted_view_type<rgb32f_view_t, rgb8_pixel_t>::type ccv_t;
+ccv_t dst = color_converted_view<rgb8_pixel_t>(v);
+
+// all channels should be 255 which is gil's default behavior
+rgb8_pixel_t p = *dst.xy_at(0,0);
+```
+
+
+## Color Conversion
+Can be tricky
+```
+// bits32f is a scoped value channel
+typedef pixel<bits32f, gray_layout_t> pixel_t;
+gray8_pixel_t src(23);
+pixel_t dst(0);
+
+// 23 / 255 <-- uint8 max value
+color_convert(src, dst);
+
+// dst[0] is ~0.09..
+```
+
+A common surprise is that the default color converter from rgba to rgb will multiply the alpha value. When alpha is zero the the result rgb pixel will be all 0.
+That's not always wanted. In this case just create your own converter!
+
+```
+class convert_rgba_to_rgb
+{
+public:
+    void operator() (const rgba8_pixel_t& src
+        , rgb8_pixel_t& dst
+        ) const
+    {
+        get_color(dst, red_t()) = get_color(src, red_t());
+        get_color(dst, green_t()) = get_color(src, green_t());
+        get_color(dst, blue_t()) = get_color(src, blue_t());
+    }
+};
+
+
+rgba8_image_t src(1,1);
+fill_pixels(view(src), rgba8_pixel_t(19, 79, 99, 0));
+
+rgb8_image_t dst(1,1);
+
+copy_and_convert_pixels(view(src), view(dst), convert_rgba_to_rgb());
+
+
+```
+
+## Misc
+
+Generic way for hashing pixels. We are using `static_for_each()` to loop through all channels of a pixel.
+```
+#include <unordered_map>
+
+template< typename Pixel >
+struct pixel_hasher
+{
+    std::size_t operator()( const Pixel& p ) const
+    {
+        typedef channel_type<Pixel>::type channel_t;
+
+        std::size_t hash = 0;
+        static_for_each( p, [&] ( const channel_t& c )
+        {
+            boost::hash_combine(hash, c);
+        });
+
+        return hash;
+    }
+};
+
+void test()
+{
+    typedef rgb8_pixel_t pixel_t;
+    pixel_t p( 1,2,3);
+    unordered_map< pixel_t, int, pixel_hasher< pixel_t > > n;
+    n[p] = 99;
+}
+```
+
 ## Heterogeneous Pixel
 
 Such a pixel has a bunch of channels which might be a different data type. For instance, for a color space like rgb we want red to be `uint8` but need more space for green and blue, maybe `uint32_t`? 
@@ -104,97 +220,6 @@ int sum = mpl::accumulate< CBSV, mpl::int_<0>, mpl::plus<mpl::_1, mpl::_2> >::ty
 
 static_assert(mpl::accumulate< CBSV, mpl::int_<0>, mpl::plus<mpl::_1, mpl::_2> >::type::value < sizeof(uint64_t));
 ```
-
-
-
-## Raw Memory
-You got memory and need to run through in an orderly fashion? gil got you covered!
-
-
-Create a bit_aligned iterator from raw memory
-```
-std::vector<uint8_t> buf( 100 );
-typedef bit_aligned_image1_type<1, gray_layout_t>::type::view_t view1_t;
-typedef color_converted_view_type< view1_t, view1_t::reference >::type cc_view_t;
-typedef cc_view_t::x_iterator cc_it_t;
-
-auto cc_it = cc_it_t( view1_t::x_iterator(buf.data()) );
-```
-
-
-```
-int Width = 640;
-int Height = 480;
-
-// create a rgb float buffer
-float* src_buffer = new float[ 3 * Width * Height ];
-
-// create a gil view of the src buffer
-rgb32f_view_t v = interleaved_view(
-    Width
-    , Height
-    , (rgb32f_pixel_t*) src_buffer
-    , 3 * 4 * Width // row length in bytes
-    );
-    
-// set pixel values
-fill_pixels(v, rgb32f_pixel_t( 1.f ));
-
-// let's create a rgb8 view
-typedef color_converted_view_type<rgb32f_view_t, rgb8_pixel_t>::type ccv_t;
-ccv_t dst = color_converted_view<rgb8_pixel_t>(v);
-
-// all channels should be 255 which is gil's default behavior
-rgb8_pixel_t p = *dst.xy_at(0,0);
-```
-
-
-## Color Conversion
-Can be tricky
-```
-// bits32f is a scoped value channel
-typedef pixel<bits32f, gray_layout_t> pixel_t;
-gray8_pixel_t src(23);
-pixel_t dst(0);
-
-// 23 / 255 <-- uint8 max value
-color_convert(src, dst);
-
-// dst[0] is ~0.09..
-```
-
-
-
-Generic way for hashing pixels. We are using `static_for_each()` to loop through all channels of a pixel.
-```
-#include <unordered_map>
-
-template< typename Pixel >
-struct pixel_hasher
-{
-    std::size_t operator()( const Pixel& p ) const
-    {
-        typedef channel_type<Pixel>::type channel_t;
-
-        std::size_t hash = 0;
-        static_for_each( p, [&] ( const channel_t& c )
-        {
-            boost::hash_combine(hash, c);
-        });
-
-        return hash;
-    }
-};
-
-void test()
-{
-    typedef rgb8_pixel_t pixel_t;
-    pixel_t p( 1,2,3);
-    unordered_map< pixel_t, int, pixel_hasher< pixel_t > > n;
-    n[p] = 99;
-}
-```
-
 
 
 # Using gil with other toolkits
