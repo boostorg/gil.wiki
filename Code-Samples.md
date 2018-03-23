@@ -13,6 +13,16 @@ using namespace boost::gil;
 
 ## Simple
 
+```
+rgba8_image_t src(1,1);
+
+// get the first pixel of an image
+auto first_pixel = view(src)[0];
+
+// get first channel of first pixel of an image (should be uint8_t in this case)
+uint8_t first_channel_of_first_pixel = view(src)[0][0];
+```
+
 How to get the color space type from an image/view?
 ```
 typedef rgb8_image_t image_t;
@@ -120,9 +130,58 @@ fill_pixels(view(src), rgba8_pixel_t(19, 79, 99, 0));
 rgb8_image_t dst(1,1);
 
 copy_and_convert_pixels(view(src), view(dst), convert_rgba_to_rgb());
-
-
 ```
+
+The above example only works for rbga8 to rgb8 pixel types. That's not good when dealing with bgr8 pixels or similar. A better way is to take for the whole rgba color space
+instead of hardcoding the pixel type.
+```
+// make the default use GIL's default
+template <typename SrcColorSpace, typename DstColorSpace>
+struct my_color_converter_impl
+    : public default_color_converter_impl<SrcColorSpace, DstColorSpace> {};
+
+// provide specializations only for cases you care about
+// (in this case, if the destination is grayscale, invert it)
+template<>
+struct my_color_converter_impl<rgba_t, rgb_t>
+{
+    template <typename SrcP, typename DstP>  // Model PixelConcept
+    void operator()(const SrcP& src, DstP& dst) const
+    {
+        get_color(dst, red_t()) = get_color(src, red_t());
+        get_color(dst, green_t()) = get_color(src, green_t());
+        get_color(dst, blue_t()) = get_color(src, blue_t());
+    }
+};
+
+// create a color converter object that dispatches to your own implementation
+struct my_color_converter
+{
+    template <typename SrcP, typename DstP>  // Model PixelConcept
+    void operator()(const SrcP& src, DstP& dst) const
+    {
+        typedef typename color_space_type<SrcP>::type SrcColorSpace;
+        typedef typename color_space_type<DstP>::type DstColorSpace;
+        my_color_converter_impl<SrcColorSpace, DstColorSpace>()(src, dst);
+    }
+};
+
+
+bgra8_image_t src(1,1);
+fill_pixels(view(src), bgra8_pixel_t(99, 79, 19, 0));
+
+rgb8_image_t dst(1,1);
+copy_and_convert_pixels(view(src), view(dst), my_color_converter());
+
+auto fp = view(dst)[0];
+assert(get_color(view(dst)[0], red_t()) == 19);
+
+
+auto vv = color_converted_view<rgb8_pixel_t>(view(src), my_color_converter());
+assert(get_color(view(dst)[0], red_t()) == 19);
+```
+
+
 
 ## Misc
 
