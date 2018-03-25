@@ -14,6 +14,7 @@ outsource io_new's bit_operations
 outsource io_new's io_devices
 
 ~~use boost::fusion for defining pixel and color spaces. See emails~~
+
 use boost::hana for defining pixel and color spaces.
 
 using variadic templates will help
@@ -29,7 +30,11 @@ look at the cairo proposal: https://groups.google.com/a/isocpp.org/forum/#!msg/g
 
 reference implementation: https://github.com/mikebmcl/N3888_RefImpl
 
-pixman
+
+## Similar libs?
+
+[pixman](http://www.pixman.org/)
+[gegl](https://en.wikipedia.org/wiki/GEGL)
 
 http://developers.slashdot.org/story/14/01/04/2115249/cairo-2d-graphics-may-become-part-of-iso-c
 
