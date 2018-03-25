@@ -8,6 +8,7 @@ This wiki will show some of the power of gil.
 #include <boost/gil/gil_all.hpp>
 
 using namespace std;
+using namespace boost;
 using namespace boost::gil;
 ```
 
@@ -53,7 +54,6 @@ auto c = color_converted_view<gray8_pixel_t>( v );
 ## Raw Memory
 You got memory and need to run through in an orderly fashion? gil got you covered!
 
-
 Create a bit_aligned iterator from raw memory
 ```
 std::vector<uint8_t> buf( 100 );
@@ -63,7 +63,6 @@ typedef cc_view_t::x_iterator cc_it_t;
 
 auto cc_it = cc_it_t( view1_t::x_iterator(buf.data()) );
 ```
-
 
 ```
 int Width = 640;
@@ -90,6 +89,42 @@ ccv_t dst = color_converted_view<rgb8_pixel_t>(v);
 // all channels should be 255 which is gil's default behavior
 rgb8_pixel_t p = *dst.xy_at(0,0);
 ```
+
+The design guide has a nice example of how to use a bit aligned pixel type:
+```
+// Mutable reference to a BGR232 pixel
+typedef const bit_aligned_pixel_reference<unsigned char, mpl::vector3_c<unsigned,2,3,2>, bgr_layout_t, true>  bgr232_ref_t;
+
+// A mutable iterator over BGR232 pixels
+typedef bit_aligned_pixel_iterator<bgr232_ref_t> bgr232_ptr_t;
+
+// BGR232 pixel value. It is a packed_pixel of size 1 byte. (The last bit is unused)
+typedef std::iterator_traits<bgr232_ptr_t>::value_type bgr232_pixel_t;
+BOOST_STATIC_ASSERT((sizeof(bgr232_pixel_t)==1));
+
+bgr232_pixel_t red(0,0,3); // = 0RRGGGBB, = 01100000 = 0x60
+
+// a buffer of 7 bytes fits exactly 8 BGR232 pixels.
+unsigned char pix_buffer[7];
+std::fill(pix_buffer,pix_buffer+7,0);
+
+// Fill the 8 pixels with red
+bgr232_ptr_t pix_it(&pix_buffer[0],0);  // start at bit 0 of the first pixel
+for (int i=0; i<8; ++i)
+{
+  *pix_it++ = red;
+}
+// Result: 0x60 0x30 0x11 0x0C 0x06 0x83 0xC1
+```
+
+You have a planar image and want to get access to each plane:
+```
+rgb8_planar_image_t planar_img(100, 100);
+
+void* red_plane_data   = &planar_img[0]->channel<0>();
+void* green_plane_data = &planar_img[0]->channel<1>();
+```
+
 
 
 ## Color Conversion
@@ -279,6 +314,34 @@ int sum = mpl::accumulate< CBSV, mpl::int_<0>, mpl::plus<mpl::_1, mpl::_2> >::ty
 
 static_assert(mpl::accumulate< CBSV, mpl::int_<0>, mpl::plus<mpl::_1, mpl::_2> >::type::value < sizeof(uint64_t));
 ```
+
+### Packed Pixels and Bit Aligned Pixel
+
+A packed pixel type is byte aligned. That means that all channels fit exacatly into integer type, like uint8_t or uint32_t. The advantage is that 
+a user can use a C pointer to iterate over such packed pixels.
+An example:
+```
+// 5 + 6 + 5 = 16bits -> uint16_t
+typedef packed_pixel_type<uint16_t, mpl::vector3_c<unsigned,5,6,5>, rgb_layout_t>::type rgb565_pixel_t;
+```
+
+A bit aligned pixel on the other hand might not aligned with common integer sizes. For such pixels the iteration over a bunch of them is more complex.
+```
+typedef const bit_aligned_pixel_reference<uint32_t, mpl::vector3_c<unsigned,11,14,5>, bgr_layout_t, true>  bgr232_ref_t;
+```
+Note that the pixel type is proxy class named `bit_aligned_pixel_reference`. Also note, the the sum of all pixels 
+
+# Meta Functions
+
+`channel_view`
+```
+rgb8_image_t a;
+typedef channel_view_type< red_t, rgb8_view_t>::type view_t;
+view_t red_channel_view = channel_view< red_t >(view(a));
+
+
+```
+
 
 
 # Using gil with other toolkits

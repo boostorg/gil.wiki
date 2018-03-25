@@ -1,45 +1,14 @@
 
 # Ideas
 
-* Restructure folders. See toolbox 
-
-## Old bag
-
-These ideas are old and might be obsolete.
-
-make sure not only integral types can the base type when creating a pixel type. See packed_pixel_t
-
-outsource io_new's bit_operations
-
-outsource io_new's io_devices
-
-## Modern C++
-
-* make use of c++11 features, like delegating constructor
-* ~~use boost::fusion for defining pixel and color spaces. See emails~~
-* use boost::hana for defining pixel and color spaces.
-
-* using variadic templates will help
-* make use of overlapping functionality with boost::geometry, like point type registration. See Andrew Hundt's email from 2013/03/13
-* pixel should have a begin() and end() members.
-* make Alignment a template parameter for image class
-
-look at the cairo proposal: https://groups.google.com/a/isocpp.org/forum/#!msg/graphics/UfvaqOyQbQ4/mv0CJS2mRtYJ
-
-reference implementation: https://github.com/mikebmcl/N3888_RefImpl
+- Restructure folders. See toolbox 
+- use boost::hana for metaprogramming, defining types like pixel, color spaces, etc.
 
 
-## Similar libs?
+# Performance
 
-- [pixman](http://www.pixman.org/)
-- [gegl](https://en.wikipedia.org/wiki/GEGL)
+- Use OpenCV as backend?
 
-http://developers.slashdot.org/story/14/01/04/2115249/cairo-2d-graphics-may-become-part-of-iso-c
-
-### subsampled image type
-- image class has a boolean template parameter defining wheather or not an image is planar.
-- view_t is defined with view_type_from_pixel
-- if planar == true then special allocate_( ... )
 
 ## IO
 
@@ -64,9 +33,16 @@ Window's Device Independent Bitmap
 https://msdn.microsoft.com/en-us/library/windows/desktop/dd183562(v=vs.85).aspx
 
 
+# Similar libs to gil
+
+- [pixman](http://www.pixman.org/)
+- [gegl](https://en.wikipedia.org/wiki/GEGL)
+    [New hardware acceleration code landed to upstream GEGL, from 03/21/2012](http://libregraphicsworld.org/blog/entry/new-hardware-acceleration-code-landed-to-upstream-gegl)
+
+http://developers.slashdot.org/story/14/01/04/2115249/cairo-2d-graphics-may-become-part-of-iso-c
 
 
-## Color Management Extension
+# Color Management Extension
 
 Lea Verou writes:
 To accurately convert values from RGB to CMYK and vice versa, the way Photoshop does, you need to use an ICC color profile. All the simple algorithmic solutions you'll find in the interwebs (like the one posted above) are inacurrate and produce colors that are outside the CMYK color gamut (for example they convert CMYK(100, 0, 0, 0) to rgb(0, 255, 255) which is obviously wrong since rgb(0, 255, 255) can't be reproduced with CMYK). Look into the java.awt.color.ICC_ColorSpace and java.awt.color.ICC_Profile classes for converting colors using ICC color profiles. As for the color profile files themselves, Adobe distributes them for free.
@@ -82,7 +58,6 @@ http://en.wikipedia.org/wiki/ICC_profile
 implementations
 https://docs.oracle.com/javase/7/docs/api/java/awt/color/ICC_ColorSpace.html
 
-
 ## Better YUV
 
 http://en.wikipedia.org/wiki/Common_Intermediate_Format
@@ -96,4 +71,34 @@ Some Links:
 
 
 
+# subsampled image type
+- image class has a boolean template parameter defining wheather or not an image is planar.
+- view_t is defined with view_type_from_pixel
+- if planar == true then special allocate_( ... )
+
+
+# Old bag
+
+These ideas are old and might be obsolete.
+
+make sure not only integral types can the base type when creating a pixel type. See packed_pixel_t
+
+outsource io_new's bit_operations
+
+outsource io_new's io_devices
+
+## Modern C++
+
+* make use of c++11 features, like delegating constructor
+* ~~use boost::fusion for defining pixel and color spaces. See emails~~
+* use boost::hana for defining pixel and color spaces.
+
+* using variadic templates will help
+* make use of overlapping functionality with boost::geometry, like point type registration. See Andrew Hundt's email from 2013/03/13
+* pixel should have a begin() and end() members.
+* make Alignment a template parameter for image class
+
+look at the cairo proposal: https://groups.google.com/a/isocpp.org/forum/#!msg/graphics/UfvaqOyQbQ4/mv0CJS2mRtYJ
+
+reference implementation: https://github.com/mikebmcl/N3888_RefImpl
 
