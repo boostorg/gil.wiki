@@ -13,18 +13,16 @@ outsource io_new's bit_operations
 
 outsource io_new's io_devices
 
-~~use boost::fusion for defining pixel and color spaces. See emails~~
+## Modern C++
 
-use boost::hana for defining pixel and color spaces.
+* make use of c++11 features, like delegating constructor
+* ~~use boost::fusion for defining pixel and color spaces. See emails~~
+* use boost::hana for defining pixel and color spaces.
 
-using variadic templates will help
-make use of overlapping functionality with boost::geometry, like point type registration. See Andrew Hundt's email from 2013/03/13
-
-pixel should have a begin() and end() members.
-
-make Alignment a template parameter for image class
-
-make use of c++11 features, like delegating constructor
+* using variadic templates will help
+* make use of overlapping functionality with boost::geometry, like point type registration. See Andrew Hundt's email from 2013/03/13
+* pixel should have a begin() and end() members.
+* make Alignment a template parameter for image class
 
 look at the cairo proposal: https://groups.google.com/a/isocpp.org/forum/#!msg/graphics/UfvaqOyQbQ4/mv0CJS2mRtYJ
 
