@@ -339,7 +339,6 @@ rgb8_image_t a;
 typedef channel_view_type< red_t, rgb8_view_t>::type view_t;
 view_t red_channel_view = channel_view< red_t >(view(a));
 
-
 ```
 
 
