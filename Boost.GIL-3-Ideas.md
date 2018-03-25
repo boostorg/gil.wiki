@@ -13,7 +13,8 @@ outsource io_new's bit_operations
 
 outsource io_new's io_devices
 
-use boost::fusion for defining pixel and color spaces. See emails
+~~use boost::fusion for defining pixel and color spaces. See emails~~
+use boost::hana for defining pixel and color spaces.
 
 using variadic templates will help
 make use of overlapping functionality with boost::geometry, like point type registration. See Andrew Hundt's email from 2013/03/13
