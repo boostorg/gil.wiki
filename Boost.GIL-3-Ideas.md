@@ -33,8 +33,8 @@ reference implementation: https://github.com/mikebmcl/N3888_RefImpl
 
 ## Similar libs?
 
-[pixman](http://www.pixman.org/)
-[gegl](https://en.wikipedia.org/wiki/GEGL)
+- [pixman](http://www.pixman.org/)
+- [gegl](https://en.wikipedia.org/wiki/GEGL)
 
 http://developers.slashdot.org/story/14/01/04/2115249/cairo-2d-graphics-may-become-part-of-iso-c
 
