@@ -41,8 +41,6 @@ https://msdn.microsoft.com/en-us/library/windows/desktop/dd183562(v=vs.85).aspx
 - http://gdal.org is a library for raster geospatial data formats.
 - GDAL support for IOv2 prototype: https://github.com/mloskot/boost-gil-workshop/tree/gil-io2-gdal/
 
-https://github.com/mloskot/boost-gil-workshop/tree/gil-io2-gdal
-
 ### JPEG XR support
 
 - aka HD Photo (formerly Windows Media Photo)
