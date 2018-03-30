@@ -1,6 +1,7 @@
+# Status
 
-Status: draft under heavy brainstorm
-Project: Accepted ideas are submitted as issues/PRs to [Boost.GIL 3](https://github.com/boostorg/gil/projects/2) project.
+- Draft under heavy brainstorm
+- Accepted ideas are submitted as issues/PRs to [Boost.GIL 3](https://github.com/boostorg/gil/projects/2) project.
 
 # Ideas
 
