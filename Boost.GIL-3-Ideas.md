@@ -43,6 +43,12 @@ https://msdn.microsoft.com/en-us/library/windows/desktop/dd183562(v=vs.85).aspx
 
 https://github.com/mloskot/boost-gil-workshop/tree/gil-io2-gdal
 
+### JPEG XR support
+
+- aka HD Photo (formerly Windows Media Photo)
+- Windows native JPEG XR codec is available through the Windows Imaging Component (WIC)
+- Microsoft developed as reference implementation in `jxrlib`. It used to be at http://jxrlib.codeplex.com and now is community-maintained at https://github.com/4creators/jxrlib/, available also via [vcpkg port](https://github.com/Microsoft/vcpkg/blob/master/ports/jxrlib).
+
 # Similar libs to gil
 
 - [pixman](http://www.pixman.org/)
