@@ -36,6 +36,12 @@ Understanding What is stored in a Canon RAW .CR2 file, How and Why
 Window's Device Independent Bitmap
 https://msdn.microsoft.com/en-us/library/windows/desktop/dd183562(v=vs.85).aspx
 
+### GDAL support
+
+- http://gdal.org is a library for raster geospatial data formats.
+- GDAL support for IOv2 prototype: https://github.com/mloskot/boost-gil-workshop/tree/gil-io2-gdal/
+
+https://github.com/mloskot/boost-gil-workshop/tree/gil-io2-gdal
 
 # Similar libs to gil
 
