@@ -13,7 +13,6 @@
 
 - Use OpenCV as backend?
 
-
 ## IO
 
 ### Add support for low level image libs
@@ -55,7 +54,6 @@ https://msdn.microsoft.com/en-us/library/windows/desktop/dd183562(v=vs.85).aspx
 
 http://developers.slashdot.org/story/14/01/04/2115249/cairo-2d-graphics-may-become-part-of-iso-c
 
-
 # Color Management Extension
 
 Lea Verou writes:
@@ -83,14 +81,22 @@ Some Links:
 - http://fourcc.org/yuv.php
 - http://softpixel.com/~cwright/programming/colorspace/yuv/
 
-
-
 # subsampled image type
 - image class has a boolean template parameter defining wheather or not an image is planar.
 - view_t is defined with view_type_from_pixel
 - if planar == true then special allocate_( ... )
 
+# Boost.GIL 3 Documentation
 
+- Structure (prose, API reference)
+
+## Tutorials
+
+Interesting Q&A on Boost mailing list, StackOverflow and other places as candidates for tutorials:
+
+- [Using gil with windows bitmaps](https://lists.boost.org/boost-users/2011/11/71646.php)
+- [Array to image](https://lists.boost.org/boost-users/2011/11/72084.php) (also Windows bitmap)
+   - [Array to image](https://lists.boost.org/boost-users/2011/11/72087.php) solution (also posted to http://esoerik.blogspot.com/2011/04/overriding-boostgils-from-rgba-color.html)
 # Old bag
 
 These ideas are old and might be obsolete.
