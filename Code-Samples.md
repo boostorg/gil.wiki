@@ -128,7 +128,8 @@ void* green_plane_data = &planar_img[0]->channel<1>();
 
 
 ## Color Conversion
-Can be tricky
+Can be tricky.
+
 ```
 // bits32f is a scoped value channel
 typedef pixel<bits32f, gray_layout_t> pixel_t;
@@ -215,8 +216,6 @@ assert(get_color(view(dst)[0], red_t()) == 19);
 auto vv = color_converted_view<rgb8_pixel_t>(view(src), my_color_converter());
 assert(get_color(view(dst)[0], red_t()) == 19);
 ```
-
-
 
 ## Misc
 

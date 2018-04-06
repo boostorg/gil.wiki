@@ -3,6 +3,9 @@
 
 - Restructure folders. See toolbox 
 - use boost::hana for metaprogramming, defining types like pixel, color spaces, etc.
+- ditch gil's simple data types, like bits32 or bits32f
+
+- [A Proposal to Add 2D Graphics Rendering and Display to C++](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2018/p0267r7.pdf)
 
 
 # Performance
@@ -35,6 +38,7 @@ https://msdn.microsoft.com/en-us/library/windows/desktop/dd183562(v=vs.85).aspx
 
 # Similar libs to gil
 
+- [AntiGrain](http://antigrain.com/)
 - [pixman](http://www.pixman.org/)
 - [gegl](https://en.wikipedia.org/wiki/GEGL)
     [New hardware acceleration code landed to upstream GEGL, from 03/21/2012](http://libregraphicsworld.org/blog/entry/new-hardware-acceleration-code-landed-to-upstream-gegl)
