@@ -22,6 +22,8 @@
 # Library structure
 
 - Restructure into folders and make flat files shorter, manageable. See toolbox extension
+  - Careful about files reaming (see https://svn.boost.org/trac10/wiki/Guidelines/MaintenanceGuidelines)
+
 
 # Boost.GIL 3 Documentation
 
