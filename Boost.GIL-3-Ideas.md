@@ -12,7 +12,6 @@
 - make use of overlapping functionality with boost::geometry, like point type registration. See Andrew Hundt's email from 2013/03/13
 - pixel should have a begin() and end() members.
 - make Alignment a template parameter for image class
-- ditch gil's simple data types, like bits32 or bits32f
 - ~~use boost::fusion for defining pixel and color spaces. See emails~~
 
 # Library structure
