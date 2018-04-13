@@ -3,6 +3,8 @@
 - Draft under heavy brainstorm
 - Accepted ideas are submitted as issues/PRs to [Boost.GIL 3](https://github.com/boostorg/gil/projects/2) project.
 
+-----
+
 # Modern C++
 
 - Good outline of the C++11 Metaprogramming by Peter Dimov - [Part 1](http://pdimov.com/cpp2/simple_cxx11_metaprogramming.html) and [Part 2](http://pdimov.com/cpp2/simple_cxx11_metaprogramming_2.html)
@@ -14,11 +16,14 @@
 - make Alignment a template parameter for image class
 - ~~use boost::fusion for defining pixel and color spaces. See emails~~
 
+-----
+
 # Library structure
 
 - Restructure into folders and make flat files shorter, manageable. See toolbox extension
   - Careful about files reaming (see https://svn.boost.org/trac10/wiki/Guidelines/MaintenanceGuidelines)
 
+-----
 
 # Boost.GIL 3 Documentation
 
@@ -32,15 +37,21 @@ Interesting Q&A on Boost mailing list, StackOverflow and other places as candida
 - [Array to image](https://lists.boost.org/boost-users/2011/11/72084.php) (also Windows bitmap)
    - [Array to image](https://lists.boost.org/boost-users/2011/11/72087.php) solution (also posted to http://esoerik.blogspot.com/2011/04/overriding-boostgils-from-rgba-color.html)
 
+-----
+
 # Performance
 
 - Use OpenCV as backend?
+
+-----
 
 # New type for subsampled image
 
 - image class has a boolean template parameter defining wheather or not an image is planar.
 - view_t is defined with view_type_from_pixel
 - if planar == true then special allocate_( ... )
+
+-----
 
 # Extension: IO
 
@@ -59,10 +70,10 @@ Understanding What is stored in a Canon RAW .CR2 file, How and Why
 - https://github.com/lclevy/canon_cr3
 - http://lclevy.free.fr/cr2/
 
-## OS support
+## Windows natives support
 
-Window's Device Independent Bitmap
-https://msdn.microsoft.com/en-us/library/windows/desktop/dd183562(v=vs.85).aspx
+- WIC
+- [Device Independent Bitmap](https://msdn.microsoft.com/en-us/library/windows/desktop/dd183562(v=vs.85).aspx)
 
 ## GDAL support
 
@@ -75,6 +86,12 @@ https://msdn.microsoft.com/en-us/library/windows/desktop/dd183562(v=vs.85).aspx
 - Windows native JPEG XR codec is available through the Windows Imaging Component (WIC)
 - Microsoft developed as reference implementation in `jxrlib`. It used to be at http://jxrlib.codeplex.com and now is community-maintained at https://github.com/4creators/jxrlib/, available also via [vcpkg port](https://github.com/Microsoft/vcpkg/blob/master/ports/jxrlib).
 
+## Others
+
+- https://github.com/psiha/gil offers alternative GIL.IO implementation with [list of feature here](https://github.com/psiha/gil/tree/master/libs/gil/io2/doc). Might inspire further improvements in current implementation.
+
+----
+
 # Interoperability with similar libraries
 
 - [A Proposal to Add 2D Graphics Rendering and Display to C++](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2018/p0267r7.pdf)
@@ -84,6 +101,8 @@ https://msdn.microsoft.com/en-us/library/windows/desktop/dd183562(v=vs.85).aspx
     [New hardware acceleration code landed to upstream GEGL, from 03/21/2012](http://libregraphicsworld.org/blog/entry/new-hardware-acceleration-code-landed-to-upstream-gegl)
 
 http://developers.slashdot.org/story/14/01/04/2115249/cairo-2d-graphics-may-become-part-of-iso-c
+
+-----
 
 # Extension: Color Management
 
