@@ -86,6 +86,13 @@ Understanding What is stored in a Canon RAW .CR2 file, How and Why
 - Windows native JPEG XR codec is available through the Windows Imaging Component (WIC)
 - Microsoft developed as reference implementation in `jxrlib`. It used to be at http://jxrlib.codeplex.com and now is community-maintained at https://github.com/4creators/jxrlib/, available also via [vcpkg port](https://github.com/Microsoft/vcpkg/blob/master/ports/jxrlib).
 
+## BPG support
+
+This is a curious format, could be interesting, for comparative tests, etc.
+
+- https://bellard.org/bpg/
+- https://en.wikipedia.org/wiki/Better_Portable_Graphics
+
 ## Others
 
 - https://github.com/psiha/gil offers alternative GIL.IO implementation with [list of feature here](https://github.com/psiha/gil/tree/master/libs/gil/io2/doc). Might inspire further improvements in current implementation.
