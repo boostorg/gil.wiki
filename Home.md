@@ -13,6 +13,5 @@ Welcome to the Boost.GIL wiki!
 
 ## For Contributors
 
-* [[Contribution Tutorial]] - Boost workflow and Boost.GIL development basics
-* [[Guidelines]]
+* [[Guidelines]] - Boost development workflow and Boost.GIL guidelines
 * [[Boost.GIL 3 Ideas]]
