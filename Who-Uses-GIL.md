@@ -1,6 +1,6 @@
 If you have a project, application or library which uses Boost.GIL, we would love to hear about it.
 
-Feel free to add a new item to the list below with name of the **software** project, **company** (if applicable), link to the project **website**. If you like to share a comment on what Boost.GIL does for you or how it is used, go for it..
+Feel free to add a new item to the list below with name of the **software** project, **company** (if applicable), link to the project **website**. If you like to share a comment on what Boost.GIL does for you or how it is used, go for it. There is [Who uses GIL](https://lists.boost.org/boost-users/2018/10/88941.php) thread on Boost user's mailing list.
 
 ## Who uses Boost.GIL?
 
