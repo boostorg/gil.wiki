@@ -154,6 +154,10 @@ Some Links:
 - http://fourcc.org/yuv.php
 - http://softpixel.com/~cwright/programming/colorspace/yuv/
 
+## integration with dmilos/color library
+
+https://github.com/dmilos/color -  implements color conversion and manipulation.
+
 -----
 
 # Old bag
