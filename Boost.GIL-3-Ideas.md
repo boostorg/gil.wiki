@@ -99,6 +99,12 @@ This is a curious format, could be interesting, for comparative tests, etc.
 
 ----
 
+# Algorithms
+
+- https://github.com/stereomatchingkiss/gil_algorithms - small collection of algorithms based on GIL
+
+----
+
 # Interoperability with similar libraries
 
 - [A Proposal to Add 2D Graphics Rendering and Display to C++](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2018/p0267r7.pdf)
