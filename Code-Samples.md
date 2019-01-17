@@ -5,7 +5,7 @@ This wiki will show some of the power of gil.
 ```
 // Always assume
 #include <vector>
-#include <boost/gil/gil_all.hpp>
+#include <boost/gil.hpp>
 
 using namespace std;
 using namespace boost;
