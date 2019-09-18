@@ -30,7 +30,7 @@ This document will give you a jump-start in using GIL. It does not discuss the u
 
 GIL is part of boost and can be retrieved from boost's github.
 
-GIL consists of header files only and does not require any libraries to link against. It does not require Boost to be built. Including boost/gil/gil_all.hpp will be sufficient for most projects.
+GIL consists of header files only and does not require any libraries to link against. It does not require Boost to be built. Including boost/gil.hpp will be sufficient for most projects.
 
 ## Example - Computing the Image Gradient
 
@@ -43,7 +43,7 @@ For simplicity, we will also ignore the boundary cases - the pixels along the ed
 Let us first start with 8-bit unsigned grayscale image as the input and 8-bit signed grayscale image as the output. Here is how the interface to our algorithm looks like:
 
 ```
-#include <boost/gil/gil_all.hpp>
+#include <boost/gil.hpp>
 using namespace boost::gil;
 
 void x_gradient(const gray8c_view_t& src, const gray8s_view_t& dst) {
