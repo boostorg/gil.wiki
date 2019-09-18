@@ -353,7 +353,7 @@ view_t red_channel_view = channel_view< red_t >(view(a));
 #include <complex>
 #include <iostream>
 
-#include <boost/gil/gil_all.hpp>
+#include <boost/gil.hpp>
 #include <boost/gil/extension/toolbox/color_spaces/hsv.hpp>
 
 #ifdef _DEBUG
@@ -658,7 +658,7 @@ int main()
 ## SDL
 ```
 #include <boost/test/unit_test.hpp>
-#include <boost/gil/gil_all.hpp>
+#include <boost/gil.hpp>
 
 
 using namespace std;
