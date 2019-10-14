@@ -1,6 +1,6 @@
 ## How to start contributing to GIL?
 
-Anyone interested in contributing to Boost.GIL should start the journey by reading the two main documents:
+Anyone interested in contributing to Boost.GIL should start the journey by reading all the information for contributors in the two main documents:
 
 1. [README.md](https://github.com/boostorg/gil/blob/develop/README.md)
 2. [CONTRIBUTING.md](https://github.com/boostorg/gil/blob/develop/CONTRIBUTING.md)
