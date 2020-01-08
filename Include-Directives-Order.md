@@ -10,7 +10,22 @@ One technique that helps to ensure a header is as self-contained as possible is 
 4. C++ standard library headers
 5. Other third-party and system headers
 
-## Order of `#include` in programs
+## Order of `#include` in tests
+
+1. `#include "unit_test.hpp"`
+    ```cpp
+    #ifndef BOOST_TEST_MODULE
+    #define BOOST_TEST_MODULE test_xxx
+    #endif
+    #include "unit_test.hpp"
+    ```
+2. `#include <boost/gil/*.hpp>`
+3. `#include <boost/*.hpp>`
+4. C++ standard library headers
+5. Other third-party and system headers
+6. `#include "test_fixture.hpp"` and other local headers
+
+## Order of `#include` in examples and other programs
 
 1. `#include <boost/gil/*.hpp>`
 2. `#include <boost/*.hpp>`
