@@ -17,3 +17,8 @@ Welcome to the Boost.GIL wiki!
 * [[Include Directives Order]]
 * [[Image Processing Algorithms]] - wish list of algorithms
 * [[Boost.GIL 3 Ideas]]
+
+### Google Summer of Code
+
+* [[GSoC-2020]]
+* [[GSoC-2019]]
