@@ -14,4 +14,6 @@ Welcome to the Boost.GIL wiki!
 ## For Contributors
 
 * [[Guidelines]] - Boost development workflow and Boost.GIL guidelines
+* [[Include Directives Order]]
+* [[Image Processing Algorithms]] - wish list of algorithms
 * [[Boost.GIL 3 Ideas]]
