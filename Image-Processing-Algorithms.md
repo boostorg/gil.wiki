@@ -16,7 +16,18 @@ The [list is open to all image processing algorithms](https://lists.boost.org/bo
 
 ## Implemented Algorithms
 
-...
++ Binary Threshold
++ Inverse Binary Threshold
++ To Zero (new pixel value set to 0 if the old pixel value is less than the threshold)
++ To Zero Inverse (new pixel value set to 0 if the old pixel value is greater than the threshold)
++ Mean Adaptive Threshold
++ Gaussian Adaptive Threshold
++ Otsu's Threshold
++ 2D convolution and 2D kernel 
++ Box-filter
++ Blur filter
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Miral Shah
 
 ## Wish List
 
