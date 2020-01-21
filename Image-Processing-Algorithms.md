@@ -32,5 +32,5 @@ marking with:
 ✔️| Boundary extension algorithm | #386 | |
 ❌| Triangle method threshold | | [ImageJ triangle algorithm for threshold](https://forum.image.sc/t/understanding-imagej-implementation-of-the-triangle-algorithm-for-threshold/752) |
 ❌| K-Means clustering | | |
-❌| octree Algorithm | | |
+❌| Octree Algorithm | | |
 ❌| ... |...|...|
