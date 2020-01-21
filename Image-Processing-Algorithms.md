@@ -29,6 +29,13 @@ The [list is open to all image processing algorithms](https://lists.boost.org/bo
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Miral Shah
 
++ Boundary extension algorithm
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Pranam Lashakri
+
 ## Wish List
++ triangle Image thresholding
++ K-Means clustering
+
 
 ...
