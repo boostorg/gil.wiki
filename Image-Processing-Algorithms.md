@@ -1,41 +1,35 @@
 - [Overview](#overview)
-- [Implemented Algorithms](#implemented-algorithms)
-- [Wish List](#wish-list)
+- [Algorithms](#algorithms)
 
 ## Overview
 
-List of image processing algorithms:already implemented and offered by GIL and those not yet implemented but of interest of GIL users and developers.
+List of image processing algorithms:already implemented and offered by GIL
+and those not yet implemented but of interest of GIL users and developers.
+The [list is open to all image processing algorithms](https://lists.boost.org/boost-gil/2020/01/0374.php),
+from basic and classic through to complex and modern, from old and sub-optimal through specialised,
+optimal or parallel-friendly.
 
-Please, feel free to add your favourite algorithms to the wish list, including
+Please, feel free to add name of your favourite algorithm to the wish list
+and if possible, also title/link to **paper** or description of the algorithm
+and any materials that useful for developers interested in implementing it,
+marking with:
 
-- **name** of the algorithm
-- **authors** of the algorithm
-- title and link to **paper** describing the algorithm, any reference materials that may be useful to developers interested in implementing them
+- ✔️ algorithms implemented by GIL with corresponding pull request number in the PR column
+- ❌ algorithms not yet implemented or accepted to GIL
 
-The [list is open to all image processing algorithms](https://lists.boost.org/boost-gil/2020/01/0374.php), from basic and classic through to complex and modern, from old and sub-optimal through specialised, optimal or parallel-friendly.
+## Algorithms
 
-## Implemented Algorithms
-
-+ Binary Threshold
-+ Inverse Binary Threshold
-+ To Zero (new pixel value set to 0 if the old pixel value is less than the threshold)
-+ To Zero Inverse (new pixel value set to 0 if the old pixel value is greater than the threshold)
-+ Mean Adaptive Threshold
-+ Gaussian Adaptive Threshold
-+ Otsu's Threshold
-+ 2D convolution and 2D kernel 
-+ Box-filter
-+ Blur filter
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Miral Shah
-
-+ Boundary extension algorithm
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Pranam Lashakri
-
-## Wish List
-+ triangle Image thresholding
-+ K-Means clustering
-
-
-...
+? | Algorithm | PR | Notes
+--|-----------|----|------
+✔️| Binary Threshold | #313 | Truncation modes: threshold, zero |
+✔️| Inverse Binary Threshold | #313 | Truncation modes: threshold, zero |
+✔️| Mean Adaptive Threshold | #341 | |
+✔️| Gaussian Adaptive Threshold | #379 | |
+✔️| Otsu's Threshold | #314 | |
+✔️| 2D convolution and 2D kernel | #361 #367 | |
+✔️| Box-filter | #383 | |
+✔️| Blur filter | #383 | |
+✔️| Boundary extension algorithm | #386 | |
+❌| Triangle method threshold | | [ImageJ triangle algorithm for threshold](https://forum.image.sc/t/understanding-imagej-implementation-of-the-triangle-algorithm-for-threshold/752) |
+❌| K-Means clustering | | |
+❌| ... |...|...|
