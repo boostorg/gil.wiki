@@ -33,4 +33,5 @@ marking with:
 ❌| Triangle method threshold | | [ImageJ triangle algorithm for threshold](https://forum.image.sc/t/understanding-imagej-implementation-of-the-triangle-algorithm-for-threshold/752) |
 ❌| K-Means clustering | | |
 ❌| Octree Algorithm | | |
+❌| Morphological Algos | | Boundary Extraction, Hole Filling, Thinning and Thickening |
 ❌| ... |...|...|
