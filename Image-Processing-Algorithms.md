@@ -1,6 +1,5 @@
 - [Overview](#overview)
 - [Algorithms](#algorithms)
-
 ## Overview
 
 List of image processing algorithms:already implemented and offered by GIL
@@ -38,7 +37,7 @@ marking with:
 ❌| Triangle method threshold | | [ImageJ triangle algorithm for threshold](https://forum.image.sc/t/understanding-imagej-implementation-of-the-triangle-algorithm-for-threshold/752) |
 ❌| K-Means clustering | | |
 ❌| Octree Algorithm | | |
-❌| Morphological Algos | | Boundary Extraction, Hole Filling, Thinning and Thickening |
+❌| Morphological Processing | | Boundary Extraction, Hole Filling, Thinning and Thickening |
 ❌| ORB (Oriented FAST and Rotated BRIEF) |...| [ORB: An efficient alternative to SIFT or SURF](http://www.willowgarage.com/sites/default/files/orb_final.pdf) |
 
 ❌| ... |...|...|
