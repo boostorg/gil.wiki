@@ -1,1 +1,0 @@
-Boundary Extraction, Hole Filling, Thinning and Thickening
