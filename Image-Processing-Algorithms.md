@@ -30,6 +30,11 @@ marking with:
 ✔️| Box-filter | #383 | |
 ✔️| Blur filter | #383 | |
 ✔️| Boundary extension algorithm | #386 | |
+✔️| Lanczos scaling | #309 | |
+✔️| 1st degree mean and Gaussian kernels | #342 | |
+✔️| 1st and 0th degree Scharr and Sobel kernels | #392 | |
+✔️| Harris affine region detector | #350 | Fixes applied in #392 |
+✔️| Hessian affine region detector | #364 | Fixes applied in #392 |
 ❌| Triangle method threshold | | [ImageJ triangle algorithm for threshold](https://forum.image.sc/t/understanding-imagej-implementation-of-the-triangle-algorithm-for-threshold/752) |
 ❌| K-Means clustering | | |
 ❌| Octree Algorithm | | |
