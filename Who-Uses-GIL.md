@@ -11,4 +11,5 @@ Feel free to add a new item to the list below with name of the **software** proj
 - [K-3D](https://github.com/K-3D/k3d) - 3D modelling, animation, and rendering system.
 - [GNU Psychosynth](https://github.com/arximboldi/psychosynth) type-safe audio buffer and I/O abstractions, inspired by Boost.GIL
 - [Reserve Analyst](https://reserveanalyst.com) - tool for the reserve specialists.
+- [svgpp](https://github.com/svgpp/svgpp) - C++ SVG library.
 - [TuttleOFX](http://www.tuttleofx.org) - an open source image processing framework based on OpenFX plugin standard. A fantastic source of Boost.GIL examples, by the way.
