@@ -39,5 +39,4 @@ marking with:
 ❌| Octree Algorithm | | |
 ❌| Morphological Processing | | Boundary Extraction, Hole Filling, Thinning and Thickening |
 ❌| ORB (Oriented FAST and Rotated BRIEF) |...| [ORB: An efficient alternative to SIFT or SURF](http://www.willowgarage.com/sites/default/files/orb_final.pdf) |
-
 ❌| ... |...|...|
