@@ -42,4 +42,5 @@ marking with:
 ❌| Histogram Equalization |#435| Initial implementation proposed, may be completed during GSoC 2020 |
 ❌|2D histogram scheme for colour image segmentation| |  [A new 2D histogram scheme for colour image Segmentation](https://www.researchgate.net/publication/233658046_A_new_2D_histogram_scheme_for_colour_image_Segmentation) |
 ❌| Histogram Backprojection | | [Indexing via Color Histograms](http://www.inf.ed.ac.uk/teaching/courses/av/LECTURE_NOTES/swainballard91.pdf) by Michael J. SwainDana H. Ballard |
+❌| Fast Fourier Transform |...| [Boost.Dev mailing thread](http://boost.2283326.n4.nabble.com/Boost-GIL-GSoC-2020-FFT-implementation-td4711253.html) |
 ❌| ... |...|...|
