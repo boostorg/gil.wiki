@@ -13,6 +13,8 @@ The original text can be found [here](http://stlab.adobe.com/gil/html/giltutoria
 
    Mateusz Loskot
 
+   Pranam Lashkari
+
 **Version:**
 
    2.1
