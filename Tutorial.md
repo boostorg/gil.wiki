@@ -512,8 +512,8 @@ gray8s_image_t img(dims);
 x_gradient(rotated90cw_view(mandel), view(img));
 
 // Save the Mandelbrot set and its 90-degree rotated gradient (jpeg cannot save signed char; must convert to unsigned char)
-jpeg_write_view("mandel.jpg",mandel);
-jpeg_write_view("mandel_grad.jpg",color_converted_view<gray8_pixel_t>(const_view(img)));
+write_view("mandel.jpg",mandel, jpeg_tag{});
+write_view("mandel_grad.jpg",color_converted_view<gray8_pixel_t>(const_view(img)), jpeg_tag{});
 ```
 
 Here is what the two files look like:
@@ -566,7 +566,7 @@ jpeg_read_image("input.jpg", runtime_image);
 
 gray8s_image_t gradient(runtime_image.dimensions());
 x_luminosity_gradient(const_view(runtime_image), view(gradient));
-jpeg_write_view("x_gradient.jpg", color_converted_view<gray8_pixel_t>(const_view(gradient)));
+write_view("x_gradient.jpg", color_converted_view<gray8_pixel_t>(const_view(gradient)), jpeg_tag{});
 ```
 
 In this example, we create an image variant that could be 8-bit or 16-bit RGB or grayscale image. We then use GIL's I/O extension to load the image from file in its native color space and channel depth. If none of the allowed image types matches the image on disk, an exception will be thrown. We then construct a 8 bit signed (i.e. char) image to store the gradient and invoke x_gradient on it. Finally we save the result into another file. We save the view converted to 8-bit unsigned, because JPEG I/O does not support signed char.
