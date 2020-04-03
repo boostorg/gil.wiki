@@ -58,8 +58,8 @@ Interesting Q&A on Boost mailing list, StackOverflow and other places as candida
 
 ## Add support for low level image libs
 
+- Enable building IO extension with single-file https://github.com/nothings/stb as alternative format library
 - http://lodev.org/lodepng/
-- https://github.com/nothings/stb
 - https://github.com/supotmaild/Tiny_Jpeg
 
 Designing a JPEG Decoder & Source Code
