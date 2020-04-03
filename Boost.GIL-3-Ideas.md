@@ -9,7 +9,8 @@
 
 - Good outline of the C++11 Metaprogramming by Peter Dimov - [Part 1](http://pdimov.com/cpp2/simple_cxx11_metaprogramming.html) and [Part 2](http://pdimov.com/cpp2/simple_cxx11_metaprogramming_2.html)
 - Use Boost.Hana for metaprogramming, defining types like pixel, color spaces, etc.
-- make use of c++11 features, like delegating constructor
+- C++11: delegating constructor
+- C++11: move semantics constructor ([#438](https://github.com/boostorg/gil/pull/438) and [PR #457](https://github.com/boostorg/gil/pull/457))
 - using variadic templates will help
 - make use of overlapping functionality with boost::geometry, like point type registration. See Andrew Hundt's email from 2013/03/13
 - pixel should have a begin() and end() members.
