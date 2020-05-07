@@ -1,6 +1,6 @@
 ## Current: C++11
 
-Boost.GIL requires C++11 since Boost 1.68.
+Boost.GIL requires C++11 since Boost 1.68. C++11 modernisation of the source code is still an [ongoing project](https://github.com/boostorg/gil/projects/3) and process.
 
 ## Future: C++17
 
