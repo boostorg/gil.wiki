@@ -9,7 +9,7 @@ Legacy documents and resources about history of Adobe GIL/Boost GIL
 
 Copied from the legacy website at https://stlab.adobe.com/gil
 
-We would like to thank the following people for their valuable feedback in improving the library: Tervel Atanassov, Foster Brereton, Christian Henning, Jaakko J�rvi, Hirotaka Niitsuma, Mark Ruzon, Jon Brandt, Douglas Gregor, Andrew Lumsdaine, Tom Malloy, Paul McJones, Martin Newell, Sean Parent, Alex Stepanov, Bjarne Stroustrup, and Jeremiah Willcock.
+We would like to thank the following people for their valuable feedback in improving the library: Tervel Atanassov, Foster Brereton, Christian Henning, Jaakko Järvic, Hirotaka Niitsuma, Mark Ruzon, Jon Brandt, Douglas Gregor, Andrew Lumsdaine, Tom Malloy, Paul McJones, Martin Newell, Sean Parent, Alex Stepanov, Bjarne Stroustrup, and Jeremiah Willcock.
 
 We would also like to thank the Boost community for the extensive review. We would like to specifically acknowledge Ullrich K�the, Thorsten Behrens, Tom Brinkman, Fernando Cacciola, Matt Gruenke, Joel De Guzman, Christian Henning, Janek Kozicki, Jose, Stefan Seefeld, Oleg Abrosimov, Tervel Atanassov, Andrea Carbone, Tim Day, Rasmus Ekman, Simon Francis, Andy Little, Hans Meine, Timothy M. Shead and Pavel Chikulaev.
 
@@ -39,4 +39,5 @@ Copied from the legacy website at https://stlab.adobe.com/gil
 
 ### Articles
 
-- [GIL_SDJ.pdf](https://github.com/boostorg/gil/files/9041611/GIL_SDJ.pdf), article by Lubomir Bourdev in SDJ
+- [GIL_SDJ.pdf](https://github.com/boostorg/gil/files/9041611/GIL_SDJ.pdf), article by Lubomir Bourdev,  Software Developer's Journal 2007
+- [Efficient run-time dispatching in generic programming with minimal code bloat](https://www.sciencedirect.com/science/article/pii/S0167642308000634) by Lubomir Bourdev, Jaakko Järvic,  Science of Computer Programming, 2010
