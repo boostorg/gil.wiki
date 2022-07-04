@@ -5,6 +5,10 @@ Legacy documents and resources about history of Adobe GIL/Boost GIL
 - [Lubomir Bourdev](http://www.lubomir.org)
 - Hailin Jin
 
+Quote from Lubomir's website
+
+> The software engineering project I am most proud of was the Generic Image Library (GIL) I wrote together at Adobe with my colleague Hailin Jin. This library allows one to decompose algothims from image layouts and write the algorithm once and have it work with all kinds of images without loss of performance. GIL is now part of the Boost libraries and is used by many companies and universities. It was a great honor for me to be invited by Prof. Bjarne Stroustrup, the creator of C++, to give a talk about GIL at Texas A&M University.
+
 #### Acknowledgements
 
 Copied from the legacy website at https://stlab.adobe.com/gil
